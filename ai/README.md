@@ -1,4 +1,4 @@
-# @dalydb/sdesign v1.14.0
+# @dalydb/sdesign v1.15.0
 
 基于 Ant Design 5.x 的企业级 React 组件库。所有组件以 S 前缀命名。
 
@@ -179,7 +179,7 @@ import { useSearchTable } from '@dalydb/sdesign/hooks';
 - **适用场景**: 页面不存在（404）或无权限时的占位展示
 - **不适用**: 数据为空（有页面但无数据），应使用 SNoData; 接口错误展示，应使用 SErrorCom
 
-### SProTable — SProTable
+### SProTable — 管理后台标准列表页（搜索条件 + 数据表格 + 分页），新项目优先使用
 
 > 详细 API: ai/components/SProTable.md
 
@@ -217,7 +217,15 @@ import { useSearchTable } from '@dalydb/sdesign/hooks';
 - **不适用**: 列表页同时需要搜索条件 + 表格 + 分页联动，应使用 SSearchTable; 纯键值对展示（非列表），应使用 SDetail
 - **优先使用**: SSearchTable → 搜索 + 表格 + 分页一体化场景
 
-### STextEllipsis — STextEllipsis
+### STag — 增强标签，支持字典确定性配色（字典固定 ⇒ 整组配色固定）与多渲染模式（bright/solid/tinted/gradient）+ 预置色板
+
+> 详细 API: ai/components/STag.md
+
+- **适用场景**: 展示字典/枚举值对应的状态标签，且需要稳定、可区分的颜色; 同一字典多值批量渲染（value 传数组）; 需要「字典确定后整组配色固定不变」的场景; 需要实心、渐变、浅底等非亮底视觉风格，用 variant + preset 快速切换
+- **不适用**: 交互式可点击标签（选中/取消选中），应使用 antd CheckableTag 或 SCheckGroup; 需要用户输入新增标签，应使用 antd Select mode='tags'
+- **优先使用**: SDetail type 'tag' → 详情页字典标签渲染（后续将复用 STag）; 语义标签（数据状态/优先级） → 用 colorMap + variant 表达，见 demos/semantic
+
+### STextEllipsis — 长文本省略显示，支持展开/收起与 Tooltip 提示
 
 > 详细 API: ai/components/STextEllipsis.md
 

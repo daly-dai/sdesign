@@ -39,28 +39,12 @@
 - emptyText?: ReactNode — 全局空值占位文案
 - loading?: boolean — 加载中骨架屏
 
+**ItemType** — 详情项渲染类型 - `'text'` — 纯文本 - `'dict'` — 字典映射，自动从 globalDict 转换 - `'file'` — 文件列表展示 - `'rangeTime'` — 时间范围 - `'checkbox'` — 多选值展示 - `'empty'` — 空占位 - `'placeholder'` — 占位符（有意留空标记） - `'tag'` — 标签渲染: `(typeof ItemTypes)[number]`
+
 **DictReflect**
 
 - label?: string
 - name?: string
-
-**SDetailGroupItem** — SDetail.Group 分组配置项
-
-- groupTitle?: string | ReactNode — 分组标题
-- groupTitleProps?: Omit<STitleProps, 'title'> — 分组标题 Props
-- groupContainer?: React.ComponentType<any> — 分组容器组件
-- groupItems?: SDetailProps[] — 分组内的多个详情面板
-- items?: SDetailItem[] — 分组内的详情项
-- itemProps?: Omit<SDetailProps, 'items' | 'dataSource'> — 面板公共配置
-- dataSource?: Record<string, any> — 分组数据源
-- hidden?: boolean — 是否隐藏该分组
-
-**SDetailGroupProps** — SDetail.Group 分组详情 Props 将详情按分组展示，每组可有独立标题和数据源。 `tsx <SDetail.Group dataSource={data} items={[ { groupTitle: '基本信息', items: [...] }, { groupTitle: '扩展信息', items: [...] }, ]} /> `
-
-- items?: SDetailGroupItem[] — 分组配置数组
-- dataSource?: Record<string, any> — 全局数据源
-
-**ItemType** — 详情项渲染类型 - `'text'` — 纯文本 - `'dict'` — 字典映射，自动从 globalDict 转换 - `'file'` — 文件列表展示 - `'rangeTime'` — 时间范围 - `'checkbox'` — 多选值展示 - `'empty'` — 空占位 - `'placeholder'` — 占位符（有意留空标记） - `'tag'` — 标签渲染: `(typeof ItemTypes)[number]`
 
 **DetailItemType**
 
@@ -77,6 +61,22 @@
 **SDetailItemType** — SDetail 单个详情项配置 `tsx const items: SDetailItem[] = [ { label: '姓名', name: 'name' }, { label: '状态', name: 'status', type: 'dict', dictKey: 'userStatus' }, { label: '附件', name: 'files', type: 'file' }, { label: '自定义', render: (val, data) => <Tag>{val}</Tag> }, ]; `: `DetailItemType & { label?: ReactNode; name?: string | string[]; span?: number; hidden?: boolean; copyable?: boolean; ellipsis?: boolean | { rows: number }; tooltip?: ReactNode; }`
 
 **SDetailItem** — SDetail 单个详情项（完整类型） 包含 SDetailItemType 的所有字段 + 从原 antd DescriptionsItemType 中显式继承的样式/类名相关字段: `SDetailItemType & { prefixCls?: string; className?: string; style?: CSSProperties; labelStyle?: CSSProperties; contentStyle?: CSSProperties; }`
+
+**SDetailGroupItem** — SDetail.Group 分组配置项
+
+- groupTitle?: string | ReactNode — 分组标题
+- groupTitleProps?: Omit<STitleProps, 'title'> — 分组标题 Props
+- groupContainer?: React.ComponentType<any> — 分组容器组件
+- groupItems?: SDetailProps[] — 分组内的多个详情面板
+- items?: SDetailItem[] — 分组内的详情项
+- itemProps?: Omit<SDetailProps, 'items' | 'dataSource'> — 面板公共配置
+- dataSource?: Record<string, any> — 分组数据源
+- hidden?: boolean — 是否隐藏该分组
+
+**SDetailGroupProps** — SDetail.Group 分组详情 Props 将详情按分组展示，每组可有独立标题和数据源。 `tsx <SDetail.Group dataSource={data} items={[ { groupTitle: '基本信息', items: [...] }, { groupTitle: '扩展信息', items: [...] }, ]} /> `
+
+- items?: SDetailGroupItem[] — 分组配置数组
+- dataSource?: Record<string, any> — 全局数据源
 
 ## 使用示例
 

@@ -1,4 +1,5 @@
 {
+  "description": "折叠面板",
   "useWhen": ["需要折叠/展开内容区域", "外部控制折叠状态"],
   "dontUseWhen": [
     "多个折叠面板组（手风琴模式），直接用 antd Collapse",

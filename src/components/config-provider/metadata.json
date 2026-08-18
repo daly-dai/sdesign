@@ -1,4 +1,5 @@
 {
+  "description": "全局配置（字典、上传地址），STable/SDetail 自动读取",
   "useWhen": [
     "应用根组件，为 STable/SDetail 提供全局字典和上传地址",
     "多个页面共享同一套字典数据"

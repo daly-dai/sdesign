@@ -1,0 +1,17 @@
+{
+  "description": "增强标签，支持字典确定性配色（字典固定 ⇒ 整组配色固定）与多渲染模式（bright/solid/tinted/gradient）+ 预置色板",
+  "useWhen": [
+    "展示字典/枚举值对应的状态标签，且需要稳定、可区分的颜色",
+    "同一字典多值批量渲染（value 传数组）",
+    "需要「字典确定后整组配色固定不变」的场景",
+    "需要实心、渐变、浅底等非亮底视觉风格，用 variant + preset 快速切换"
+  ],
+  "dontUseWhen": [
+    "交互式可点击标签（选中/取消选中），应使用 antd CheckableTag 或 SCheckGroup",
+    "需要用户输入新增标签，应使用 antd Select mode='tags'"
+  ],
+  "prefer": {
+    "SDetail type 'tag'": "详情页字典标签渲染（后续将复用 STag）",
+    "语义标签（数据状态/优先级）": "用 colorMap + variant 表达，见 demos/semantic"
+  }
+}

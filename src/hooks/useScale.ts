@@ -1,7 +1,10 @@
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useState } from 'react';
 
-type ScaleFnType = (width?: number) => {
+/**
+ * useScale 返回类型
+ */
+export type ScaleFnType = (width?: number) => {
   isScaleScreen: {
     transform: string;
   };

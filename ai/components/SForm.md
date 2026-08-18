@@ -27,9 +27,15 @@
 - SSearchTable → 列表页搜索 + 表格一体化场景，不要单独组合 SForm.Search + STable
 - SForm.Group → 表单需要分组展示时，不要手动拼多个 SForm
 
+## 继承关系
+
+继承自 **antd Form** 的全部属性。
+
+其他 antd Form 属性均可直接使用。
+
 ## 类型定义
 
-**SFormProps** extends FormProps<Values> — SForm 表单组件 Props 继承 antd Form 全部属性，扩展了配置化表单能力。 通过 `items` 数组声明式定义表单，无需手动写 Form.Item。 `tsx <SForm columns={2} items={[ { label: '姓名', name: 'name', type: 'input', required: true }, { label: '部门', name: 'dept', type: 'select', fieldProps: { options } }, ]} onFinish={(values) => console.log(values)} /> `
+**SFormProps** extends FormProps<Values> (继承自 antd Form) — SForm 表单组件 Props 继承 antd Form 全部属性，扩展了配置化表单能力。 通过 `items` 数组声明式定义表单，无需手动写 Form.Item。 `tsx <SForm columns={2} items={[ { label: '姓名', name: 'name', type: 'input', required: true }, { label: '部门', name: 'dept', type: 'select', fieldProps: { options } }, ]} onFinish={(values) => console.log(values)} /> `
 
 - rowProps?: RowProps — 行布局配置
 - children?: ReactNode
@@ -42,30 +48,7 @@
 - formName?: string — 嵌套表单的字段前缀
 - labelWidth?: number | string — 统一 label 宽度，解决 label 长短不一导致控件错位的问题 - number: px 值（如 100 → 100px） - string: 直接作为 CSS 值（如 '6em'、'120px'）
 
-**SFormGroupProps** extends FormProps<Values> — SForm.Group 分组表单 Props 将表单分为多个带标题的分组区块展示。 `tsx <SForm.Group groupItems={[ { title: '基本信息', items: [...], columns: 2 }, { title: '详细信息', items: [...], columns: 3 }, ]} onFinish={handleSubmit} /> `
-
-- groupItems?: GroupItemsType[] — 分组配置数组
-- onFinish?: (values: Values) => void
-- onReset?: (e?: any) => void
-- container?: React.ComponentType<any> — 自定义容器组件
-- formName?: string — 嵌套表单的字段前缀
-- children?: ReactNode
-- readonly?: boolean — 只读模式
-- labelWidth?: number | string — 统一 label 宽度
-
-**SearchProps** extends SFormProps<Values> — SForm.Search 搜索表单 Props 继承 SFormProps，增加了展开/收起、操作按钮等搜索场景功能。 通常与 STable/useSearchTable 配合使用。 `tsx <SForm.Search form={form} items={searchItems} columns={3} showExpand {...formConfig} /> `
-
-- defaultExpand?: boolean — 是否默认展开所有搜索项
-- showExpand?: boolean — 是否显示展开/收起按钮
-- onExpand?: (expand: boolean) => void — 展开/收起回调
-- maxRows?: number — 收起时最大显示行数
-- actionNode?: ReactNode — 搜索栏右侧自定义操作节点
-- container?: React.ComponentType<any> — 自定义组件容器
-- isCard?: boolean — 是否包裹在卡片中
-- gap?: number | [number, number] — 行列间距，number 统一间距，[rowGap, columnGap] 分别设置
-- extraButtons?: SButtonsItem[] — 额外操作按钮，渲染在查询/重置旁
-- actionStyleRender?: (props: { expanded: boolean; actionSpan: number; }) => React.CSSProperties — 自定义操作区域样式
-- labelWidth?: number | string — 统一 label 宽度，解决 label 长短不一导致控件错位的问题
+**RenderChildren** — 自定义渲染函数：接收当前表单值与表单实例: `( values: Values, form: import('antd').FormInstance<Values>, ) => React.ReactNode`
 
 **FormFieldMapType** — 表单控件类型映射表 定义了 SForm items 中 `type` 字段所有规范可选值及其对应组件。 使用时，`fieldProps` 的类型会根据 `type` 自动推导。 `tsx const items: SFormItems[] = [ { label: '姓名', name: 'name', type: 'input' }, { label: '年龄', name: 'age', type: 'inputNumber' }, { label: '性别', name: 'gender', type: 'select', fieldProps: { options: [...] } }, { label: '日期', name: 'date', type: 'datePicker' }, ]; `
 
@@ -90,7 +73,7 @@
 
 **FormComType** — 表单控件类型（规范组件，不含废弃别名）: `keyof FormFieldMapType`
 
-**DeprecatedComType** — 已废弃的组件别名（仅用于运行时向后兼容，不参与 FormComType 联合， 避免扩大 fieldProps 的类型联合、触发 TS2590）: `| 'SDatePicker'`
+**DeprecatedComType** — 已废弃的组件别名（仅用于运行时向后兼容，不参与 FormComType 联合， 避免扩大 fieldProps 的类型联合、触发 TS2590）: `| 'SDatePicker' | 'SDatePickerRange' | 'SCascader'`
 
 **FormItemType** — 表单项 type 的完整取值：规范组件类型 + 废弃别名 + 占位符: `FormComType | DeprecatedComType | 'placeholder'`
 
@@ -106,6 +89,34 @@
 - items?: Array<SFormItems> — 该分组的表单项
 - rowProps?: RowProps
 - formName?: string — 嵌套表单的字段前缀
+
+**SFormGroupProps** extends FormProps<Values> (继承自 antd Form) — SForm.Group 分组表单 Props 将表单分为多个带标题的分组区块展示。 `tsx <SForm.Group groupItems={[ { title: '基本信息', items: [...], columns: 2 }, { title: '详细信息', items: [...], columns: 3 }, ]} onFinish={handleSubmit} /> `
+
+- groupItems?: GroupItemsType[] — 分组配置数组
+- onFinish?: (values: Values) => void
+- onReset?: (e?: any) => void
+- container?: React.ComponentType<any> — 自定义容器组件
+- formName?: string — 嵌套表单的字段前缀
+- children?: ReactNode
+- readonly?: boolean — 只读模式
+- labelWidth?: number | string — 统一 label 宽度
+
+**SearchProps** extends SFormProps<Values> — SForm.Search 搜索表单 Props 继承 SFormProps，增加了展开/收起、操作按钮等搜索场景功能。 通常与 STable/useSearchTable 配合使用。 `tsx <SForm.Search form={form} items={searchItems} columns={3} showExpand {...formConfig} /> `
+
+- defaultExpand?: boolean — 是否默认展开所有搜索项
+- showExpand?: boolean — 是否显示展开/收起按钮
+- onExpand?: (expand: boolean) => void — 展开/收起回调
+- maxRows?: number — 收起时最大显示行数
+- actionNode?: ReactNode — 搜索栏右侧自定义操作节点
+- container?: React.ComponentType<any> — 自定义组件容器
+- isCard?: boolean — 是否包裹在卡片中
+- gap?: number | [number, number] — 行列间距，number 统一间距，[rowGap, columnGap] 分别设置
+- extraButtons?: SButtonsItem[] — 额外操作按钮，渲染在查询/重置旁
+- actionStyleRender?: (props: {
+  expanded: boolean;
+  actionSpan: number;
+  }) => React.CSSProperties — 自定义操作区域样式
+- labelWidth?: number | string — 统一 label 宽度，解决 label 长短不一导致控件错位的问题
 
 ## 使用示例
 

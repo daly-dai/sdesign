@@ -3,12 +3,20 @@ import { useContext, useMemo } from 'react';
 
 import { ConfigContext } from '../components/config-provider';
 
-interface UseGetDictType {
+/**
+ * useGetDictData 入参
+ */
+export interface UseGetDictType {
+  /** 字典 key，从 SConfigProvider 全局字典读取 */
   dictKey: string | undefined;
+  /** 直接传入的字典，优先级高于 dictKey */
   dict?: Record<string, string>;
 }
 
-function useGetDict({ dictKey, dict }: UseGetDictType) {
+/**
+ * 获取字典数据：优先本地 dict，其次按 dictKey 从全局字典读取
+ */
+function useGetDictData({ dictKey, dict }: UseGetDictType) {
   const { globalDict } = useContext(ConfigContext);
 
   const dictData = useMemo(() => {
@@ -24,4 +32,4 @@ function useGetDict({ dictKey, dict }: UseGetDictType) {
   };
 }
 
-export default useGetDict;
+export default useGetDictData;

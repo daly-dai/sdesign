@@ -11,7 +11,7 @@
 
 ### 图标组件
 
-<code src="./demo/index.tsx"></code>
+<code src="./demos/index.tsx"></code>
 
 ## 基本用法
 

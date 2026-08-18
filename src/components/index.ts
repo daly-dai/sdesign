@@ -8,7 +8,7 @@ import SConfirm from './confirm';
 import SDatePicker from './date-picker';
 import SDatePickerRange from './date-picker-range';
 import SDetail from './detail';
-import createDrawer, { SDrawerContainer } from './drawer-container';
+import { createDrawer, SDrawerContainer } from './drawer-container';
 import SDynamicContainer from './dynamic-container';
 import SErrorBoundary from './error-boundary';
 import SErrorCom from './error-com';
@@ -17,7 +17,7 @@ import SForm from './form';
 import SFrameAnimation from './frame-animation';
 import SInput from './input';
 import SLucideIcon from './lucide-icon';
-import createModal, { SModalContainer } from './modal-container';
+import { createModal, SModalContainer } from './modal-container';
 import SNoData from './no-data';
 import SNoPage from './no-page';
 import SProTable from './pro-table';
@@ -25,6 +25,7 @@ import SRadioGroup from './radio-group';
 import SSearchTable from './search-table';
 import SSelect from './select';
 import STable from './table';
+import STag from './tag';
 import STextEllipsis from './text-ellipsis';
 import STitle from './title';
 
@@ -49,6 +50,7 @@ export * from './radio-group/types';
 export * from './search-table/types';
 export * from './select/types';
 export * from './table/types';
+export * from './tag/types';
 export * from './text-ellipsis/types';
 export * from './title/types';
 
@@ -82,6 +84,7 @@ export {
   SSearchTable,
   SSelect,
   STable,
+  STag,
   STextEllipsis,
   STitle,
 };

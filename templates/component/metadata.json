@@ -1,0 +1,6 @@
+{
+  "description": "SXxx —— 一句话描述组件定位（必填）",
+  "useWhen": ["适用场景 1"],
+  "dontUseWhen": ["不适用场景 1"],
+  "prefer": {}
+}

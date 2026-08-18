@@ -1,4 +1,5 @@
 {
+  "description": "标题组件（page/table/form 三种类型）",
   "useWhen": [
     "页面级标题（带返回按钮、操作区）",
     "表格区域标题",

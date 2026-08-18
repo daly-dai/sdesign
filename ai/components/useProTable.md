@@ -23,16 +23,22 @@ Options<any, any>,
 - refreshDeps?: any[] — 依赖刷新数组。当数组内任意值变化时，自动重置到第一页并刷新。 适用场景：外部 tab / 筛选条件变化后自动更新列表。
 - extraParams?: Record<string, unknown> — 额外请求参数，每次请求都会携带
 - dispatchParams?: (params: Record<string, unknown>) => Record<string, unknown> — 请求前参数处理（合并 form + 分页 + extraParams 后）
-- transformResponseData?: ( data: Record<string, unknown>, ) => Record<string, unknown> — 响应数据二次转换
+- transformResponseData?: (
+  data: Record<string, unknown>,
+  ) => Record<string, unknown> — 响应数据二次转换
+
+**ProService** — 数据请求函数 默认 data / 返回值为 any，兼容任意查询参数形态和响应结构。 需要类型安全时显式传入泛型： `ts const service: ProService<MyQuery, PageResult<User>> = (data) => api.getList(data); `: `( data: TParams, ) => Promise<TResponse>`
+
+**ProListItems** — 从分页响应中提取列表项类型（默认 list 字段；自定义 list 字段名时回退 any[]）: `TResponse extends { list?: (infer L)[]; } ? L[] : any[]`
 
 **UseProTableReturn** — useProTable 返回值
 
-- tableProps: { dataSource: ProListItems<TResponse>; pagination: TablePaginationConfig | false; loading: boolean; } — 表格 props：聚合 dataSource、pagination、loading
+- tableProps: {
+  dataSource: ProListItems<TResponse>;
+  pagination: TablePaginationConfig | false;
+  loading: boolean;
+  } — 表格 props：聚合 dataSource、pagination、loading
 - search: () => void — 搜索（重新查询，回第一页，携带表单值）
 - reset: () => void — 重置搜索并刷新
 - form: FormInstance<any> — 表单实例
 - mutate: (data?: TResponse) => void — 直接修改数据，不触发请求。传 undefined 清空
-
-**ProService** — 数据请求函数 默认 data / 返回值为 any，兼容任意查询参数形态和响应结构。 需要类型安全时显式传入泛型： `ts const service: ProService<MyQuery, PageResult<User>> = (data) => api.getList(data); `: `( data: TParams, ) => Promise<TResponse>; export type ProListItems<TResponse> = TResponse extends {`
-
-**ProListItems** — 从分页响应中提取列表项类型（默认 list 字段；自定义 list 字段名时回退 any[]）: `TResponse extends { list?: (infer L)[]; }`

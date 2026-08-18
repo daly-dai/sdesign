@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.15.0
+
+### ✨ Features
+
+- **STag**：新增 `variant` 渲染模式 `bright`（亮底）/ `solid`（实心）/ `tinted`（浅底）/ `gradient`（渐变），决定纯色如何映射为背景/边框/文字/圆点
+- **STag**：新增 `preset` 预置色板（10 组：material / chakra / tech-blue / morandi / forest / ocean / macaron / aurora / sunset / soft-gradient），优先级低于 `palette`、高于默认 10 色
+- **STag**：新增 hover 动效（微抬升 + 按 variant 分档投影/明暗，含 `prefers-reduced-motion` 无障碍降级）
+
+### ✨ Enhancements
+
+- **STag**：取色优先级链扩展为 `getColor > colorMap > option.color > palette > preset > 默认 10 色`，渐变在 bright/tinted 下按 solid 兜底，并新增 `readableTextColor` 自动黑白文字
+- **STag**：`STagSize` / `shape` 由手写字面量联合改为 `tuple` 导出（`STagSizes` / `STagShapes`）
+- **STag**：demo 重组 — 合并 multi-dict 进 dict、新增 variant / preset / semantic，示例改用真实业务值，`index.md` / `metadata.json` 同步
+- **脚本**：`gen-llms-txt.ts` 按职责拆分为 8 个模块（`gen-{config,types,parser,components,hooks,composition,render}.ts`），入口只保留编排逻辑
+- **脚本**：类型解析由正则替换为 `ts.createSourceFile` AST，嵌套 / 多行泛型、交叉类型、联合类型不再漏提取；组件描述与 antd 基类映射下沉到各组件 `metadata.json`（`description` / `antdTypeMap`），脚本不再维护硬编码表
+
+### ⚠️ API Changes
+
+- **tagRender**：移除未注册的孤儿组件（无文档、`dictItem` 依赖不存在的 `src/store/dict`，构建即崩）；其「预置风格 + 色板」能力已吸收进 STag 的 `variant` + `preset`
+
+### 🔧 Fixes
+
+- **useGetDictData**：内部函数名 `useGetDict` 对齐导出名 `useGetDictData` 并导出入参类型 `UseGetDictType`，修复该 hook 类型与 AI 文档缺失
+- **useScale**：导出 `ScaleFnType`，修复 AI 文档缺失
+- **STag**：`index.css` 修复 2 处 stylelint 报错（`alpha-value-notation` / `value-keyword-case`）
+
+### 🧪 Tests
+
+- 新增 `tag` 单测（渲染 / 原值兜底 / variant 类名 / preset 取色 / onClose 回传 / applyVariant / readableTextColor）
+- 新增 `button` / `input` 单测（actionType 预设文字与 children 覆盖 / onChange 返回 string / trim）
+
+### 📝 AI 文档
+
+- 补齐此前漏提取的类型：`STableProps` / `SColumn`（STable）、`SProTableProps`（SProTable）、`ModalContainerRef` / `ModalChildProps`（SModalContainer）、`DrawerContainerRef` / `DrawerChildProps`（SDrawerContainer）、`RenderChildren`（SForm）、`RangeValueObjectType`（SDatePickerRange）
+- 修复 `SProTable` / `STextEllipsis` 描述退化为裸组件名；补全 SForm 缺失的「继承自 antd Form」
+- 组件 demo 目录统一为 `demos/`（error-boundary / frame-animation / lucide-icon 由 `demo/` 迁移）
+
+### 📝 Docs
+
+- 新增 `conventions/` 开发规约（8 篇）+ 精简 `AGENTS.md` + `templates/component/` 组件模板，统一组件增删改的规范与脚手架
+
 ## 1.14.0
 
 ### ⚠️ API Changes

@@ -1,0 +1,52 @@
+.sdesign-tag-close {
+  opacity: 0.55;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.sdesign-tag-close:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 8%);
+}
+
+.sdesign-tag-close:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 1px;
+}
+
+/* 标签 hover 动效：仅动效属性，不碰内联的 background/border/color */
+.sdesign-tag {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.sdesign-tag:hover {
+  transform: translateY(-1px);
+}
+
+/* bright / tinted：浅底 → 轻微压暗 + 浅投影 */
+.sdesign-tag-bright:hover,
+.sdesign-tag-tinted:hover {
+  filter: brightness(0.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 8%);
+}
+
+/* solid：实心 → 加深投影 */
+.sdesign-tag-solid:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 18%);
+}
+
+/* gradient：渐变 → 提亮 + 加深投影 */
+.sdesign-tag-gradient:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 22%);
+}
+
+/* 无障碍：尊重系统「减少动效」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .sdesign-tag {
+    transition: none;
+  }
+
+  .sdesign-tag:hover {
+    transform: none;
+  }
+}

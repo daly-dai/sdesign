@@ -1,4 +1,5 @@
 {
+  "description": "长文本省略显示，支持展开/收起与 Tooltip 提示",
   "useWhen": ["长文本需要省略显示并支持展开/收起或 Tooltip 提示"],
   "dontUseWhen": [
     "STable 列已支持 ellipsis 和 maxChars，表格内无需额外使用",

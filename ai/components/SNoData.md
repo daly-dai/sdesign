@@ -18,7 +18,10 @@
 - type?: sizeType
 - className?: string
 - componentName?: string
-- imgProps?: React.DetailedHTMLProps< React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement >
+- imgProps?: React.DetailedHTMLProps<
+  React.ImgHTMLAttributes<HTMLImageElement>,
+  HTMLImageElement
+  >
 
 **sizeType**: `'small' | 'middle' | 'large'`
 

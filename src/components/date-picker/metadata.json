@@ -1,4 +1,5 @@
 {
+  "description": "增强日期选择器，onChange 直接返回字符串",
   "useWhen": [
     "日期选择，onChange 需要直接返回格式化字符串而非 Dayjs 对象",
     "表单中的日期字段，简化值处理"

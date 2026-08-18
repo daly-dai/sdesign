@@ -11,12 +11,7 @@
 
 ## 类型定义
 
-**AntdLucideIconProps**
-
-- name: LucideIconName — lucide 图标名称（自动提示所有可选值）
-- size?: number | string — 尺寸（默认 1em 对齐 antd，支持数字/字符串）
-- strokeWidth?: number — 线条粗细（默认 2 对齐 antd Outlined）
-- color?: string — 颜色（默认继承父元素 currentColor）
+**AntdLucideIconProps**: `{ name: LucideIconName; size?: number | string; strokeWidth?: number; color?: string; } & Omit<LucideProps, 'size' | 'strokeWidth' | 'color'> & ComponentPropsWithoutRef<'svg'>`
 
 **LucideIconName**: `keyof typeof LucideIcons`
 

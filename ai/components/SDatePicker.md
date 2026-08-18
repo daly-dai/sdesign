@@ -20,14 +20,19 @@
 
 **SDatePickerProps** extends Omit<DatePickerProps, 'onChange' | 'value'> (继承自 antd DatePicker，覆盖: onChange, value) — SDatePicker 增强日期选择器 Props 与 antd DatePicker 不同，onChange 直接返回格式化后的字符串， value 支持字符串/Date/Dayjs 等多种格式，简化表单集成。 `tsx <SDatePicker onChange={(dateStr) => console.log(dateStr)} /> `
 
-- onChange?: ( dateString?: string | string[] | null, date?: Dayjs | string | null, ) => void — onChange 第一个参数直接为格式化后的字符串
+- onChange?: (
+  dateString?: string | string[] | null,
+  date?: Dayjs | string | null,
+  ) => void — onChange 第一个参数直接为格式化后的字符串
 - value?: string | string[] | null | Date | Dayjs — 支持 string/Date/Dayjs 等多种输入格式
 
 **SDatePickerType**: `SDatePickerProps`
 
-**PanelMode**: `| 'time'`
+**PanelMode**: `| 'time' | 'date' | 'week' | 'month' | 'quarter' | 'year' | 'decade'`
 
 **PickerMode**: `Exclude<PanelMode, 'datetime' | 'decade'>`
+
+**CustomFormat**: `(value: DateType) => string`
 
 ## 使用示例
 

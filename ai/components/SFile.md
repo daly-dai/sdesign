@@ -16,12 +16,7 @@
 
 ## 类型定义
 
-**FileListProps**: `Omit<FileItemType, 'fileData'> & { label?: string; fileList: any[]; style?: React.CSSProperties; direction?: directionType; itemRender?: (data: FileDataType[]) => ReactNode | null`
-
-**ReflectFile**
-
-- fileName: string
-- fileUrl: string
+**FileListProps**: `Omit<FileItemType, 'fileData'> & { label?: string; fileList: any[]; style?: React.CSSProperties; direction?: directionType; itemRender?: (data: FileDataType[]) => ReactNode | null; }`
 
 **FileDataType**
 
@@ -32,6 +27,11 @@
 **directionType**: `(typeof DirectionTypes)[number]`
 
 **FileIconMapFieldType**: `(typeof FileIconMapFieldTypes)[number]`
+
+**ReflectFile**
+
+- fileName: string
+- fileUrl: string
 
 **FileItemType**
 

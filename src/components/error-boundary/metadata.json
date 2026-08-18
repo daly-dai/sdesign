@@ -1,4 +1,5 @@
 {
+  "description": "错误边界",
   "useWhen": [
     "React 组件树需要捕获渲染异常，防止整页白屏",
     "需要自定义错误降级 UI（fallbackRender）"

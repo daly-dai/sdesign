@@ -1,4 +1,5 @@
 {
+  "description": "帧动画",
   "useWhen": ["精灵图帧动画（Loading 动效、交互动画）"],
   "dontUseWhen": [
     "简单 Loading 状态，使用 antd Spin",

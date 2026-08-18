@@ -1,4 +1,5 @@
 {
+  "description": "文件上传/列表",
   "useWhen": ["文件上传功能", "文件列表展示（支持下载、预览）"],
   "dontUseWhen": [
     "图片上传预览，考虑使用 antd Upload + listType='picture-card'",

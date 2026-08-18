@@ -22,16 +22,21 @@
 
 - value?: RangeValueValuesType — 支持多种输入格式
 - formatKeys?: RangeValueTuple — 将范围值拆分为两个字段的 key，如 ['startDate', 'endDate']
-- onChange?: ( formatString: RangeFormatString, values: RangeValueValuesType, ) => void — onChange 第一个参数为格式化后的值
+- onChange?: (
+  formatString: RangeFormatString,
+  values: RangeValueValuesType,
+  ) => void — onChange 第一个参数为格式化后的值
 - rangeKeys?: string[] — 与 formatKeys 功能相同的别名
 
 **RangeValueType**: `string | string[] | number | Date | Dayjs | null`
 
-**RangeValueValuesType**: `| RangeValueType[]`
+**RangeValueValuesType**: `| RangeValueType[] | null | RangeValueObjectType`
 
 **RangeDateType**: `Dayjs | null`
 
 **RangeDateValueType**: `[RangeDateType, RangeDateType] | null`
+
+**RangeValueObjectType**: `{ [key: string]: string | null; } & { [key: string]: string | null; }`
 
 **RangeValueTuple**: `[string, string]`
 

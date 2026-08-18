@@ -13,12 +13,12 @@
 
 **FrameAnimationProps**
 
-- direction?: 'vertical' | 'horizontal' — 帧动画方向
-- imgNumber: number — 图片的数量
-- frameNumber?: number — 一秒钟的动画量默认为 60
+- direction?: 'vertical' | 'horizontal'
+- imgNumber: number
+- frameNumber?: number
 - width: React.CSSProperties['width']
 - height: React.CSSProperties['height']
-- icon: string — icon 地址
+- icon: string
 - style?: React.CSSProperties
 
 ## 使用示例

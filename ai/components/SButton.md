@@ -31,6 +31,8 @@
 - actionType?: SButtonActionType — 预设操作类型，自动设置文字和样式
 - compact?: boolean — 紧凑模式，样式与 t-link 相同
 
+**SButtonActionType** — 预设操作按钮类型 可选值: `'add'` | `'save'` | `'cancel'` | `'reset'` | `'upload'` | `'download'` | `'export'` | `'import'` | `'delete'` | `'view'` | `'back'` | `'next'` | `'previous'` | `'finish'` | `'create'` | `'edit'` | `'confirm'` | `'close'` | `'refresh'` | `'search'` | `'t-link'`: `(typeof SButtonActionTypes)[number]`
+
 **SButtonsItem** extends Partial<SButtonProps> — SButton.Group 中单个按钮的配置
 
 - key?: React.Key
@@ -44,8 +46,6 @@
 - spaceProps?: React.ComponentProps<typeof Space> — Space 组件属性
 - disabled?: boolean — 统一禁用
 - loading?: boolean — 统一 loading
-
-**SButtonActionType** — 预设操作按钮类型 可选值: `'add'` | `'save'` | `'cancel'` | `'reset'` | `'upload'` | `'download'` | `'export'` | `'import'` | `'delete'` | `'view'` | `'back'` | `'next'` | `'previous'` | `'finish'` | `'create'` | `'edit'` | `'confirm'` | `'close'` | `'refresh'` | `'search'` | `'t-link'`: `(typeof SButtonActionTypes)[number]`
 
 ## 使用示例
 

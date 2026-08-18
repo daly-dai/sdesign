@@ -19,7 +19,7 @@
 
 - headTitle?: STitleProps — 页面顶部标题配置
 - tableTitle?: STitleProps — 表格区域标题配置
-- requestFn: (data?: any) => Promise<any> — 数据请求函数 接收搜索参数 + 分页参数，返回包含列表数据和总数的对象。 默认期望返回结构: `{ list, total, pageIndex, pageSize }` 如后端字段名不同，通过 options.paginationFields 配置映射： - current: 页码字段名（默认 'pageIndex'） - pageSize: 每页条数字段名（默认 'pageSize'） - total: 总数字段名（默认 'total'） - list: 列表字段名（默认 'list'） 后端返回 { records, totalCount, pageNum, pageSize } options={{ paginationFields: { current: 'pageNum', list: 'records', total: 'totalCount' } }}
+- requestFn: (data?: any) => Promise<any> — 数据请求函数 接收搜索参数 + 分页参数，返回包含列表数据和总数的对象。 默认期望返回结构: `{ list, total, pageIndex, pageSize }` 如后端字段名不同，通过 options.paginationFields 配置映射： - current: 页码字段名（默认 'pageIndex'） - pageSize: 每页条数字段名（默认 'pageSize'） - total: 总数字段名（默认 'total'） - list: 列表字段名（默认 'list'） // 后端返回 { records, totalCount, pageNum, pageSize } options={{ paginationFields: { current: 'pageNum', list: 'records', total: 'totalCount' } }}
 - options?: Omit<useSearchTableOptions, 'form'> — useSearchTable 的配置选项
 - tableProps?: STableProps<any> — 表格 props，会合并到 useSearchTable 返回的 tableProps 中
 - formProps?: SearchProps — 搜索表单 props，透传给 SForm.Search
@@ -63,6 +63,12 @@
 - paginationFields?: `PaginationFields` — 分页字段映射
 - transformRequestParams?: `(params: any) => any` — 请求参数转换函数
 - transformResponseData?: `(data: any) => any` — 响应数据转换函数
+
+### tableProps → STable (STableProps) (extends Omit<TableProps<RecordType>, 'columns'>)
+
+> 完整 API: ai/components/STable.md
+
+- columns?: `SColumnsType<RecordType>` — 列定义，支持 dictKey 和字符串 render
 
 ### formProps → SForm (SearchProps) (extends SFormProps<Values>)
 

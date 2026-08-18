@@ -1,4 +1,5 @@
 {
+  "description": "复选框组",
   "useWhen": ["多项选择场景", "选项较少（<= 7 个）且需要全部可见"],
   "dontUseWhen": [
     "单选场景，应使用 SRadioGroup",
